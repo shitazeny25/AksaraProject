@@ -1,0 +1,448 @@
+/* Dasar */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Quicksand,sans-serif;
+    font-weight: 700;
+    color: #467E59;
+    background: linear-gradient(115deg,#e0f98a,#e5f590 40%,#ffc9ae 80%);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 14px 4%;
+    background: #fffce9;
+    box-shadow: 0 2px 8px #0001;
+    position: relative;
+    z-index: 2;
+}
+
+nav {
+    display: flex;
+    gap: 56px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 2.2rem;
+    color: #4aaeb4;
+}
+
+.logo img {
+    width: 64px;
+    mix-blend-mode: multiply;
+}
+
+.aksi {
+    display: flex;
+    gap: 12px;
+}
+
+button,
+/* Form dan tombol */
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+}
+
+.pil {
+    padding: 8px 18px;
+    border-radius: 30px;
+    color: #fff;
+}
+
+.ungu {
+    background: #5D3180;
+}
+
+.pink {
+    background: #FD3881;
+}
+
+/* Bagian utama */
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.isi {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(3rem,7vw,6.5rem);
+    background: linear-gradient(90deg,#54D1EF,#467E59);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.sub {
+    font-size: 1.7rem;
+    color: #49b4cc;
+}
+
+form:has(input) {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+input {
+    padding: 18px 24px;
+    border: 1px solid #333;
+    border-radius: 26px;
+    font-size: 1.2rem;
+    width: 100%;
+}
+
+.tombol {
+    display: block;
+    padding: 20px;
+    border-radius: 30px;
+    background: #ff5c96;
+    border-bottom: 7px solid #FD3881;
+    color: #fff;
+    font-size: 1.8rem;
+}
+
+.tombol:active {
+    transform: translateY(3px);
+    border-bottom-width: 4px;
+}
+
+.link {
+    color: #14a3c7;
+    text-decoration: underline;
+}
+
+.error {
+    background: #fff;
+    color: #EA1B2D;
+    padding: 10px;
+    border-radius: 14px;
+}
+
+/* Level dan mata pelajaran */
+.blok {
+    max-width: 990px;
+    margin: auto;
+    padding: 24px 16px 40px;
+}
+
+h2,
+h3,
+h4,
+.kartu p {
+    color: #5D3180;
+}
+
+h2 {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.grid {
+    display: grid;
+    gap: 14px;
+}
+
+.tiga {
+    grid-template-columns: repeat(3,1fr);
+}
+
+.empat {
+    grid-template-columns: repeat(4,1fr);
+}
+
+.kartu {
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 6px 14px #0001;
+    text-align: center;
+}
+
+.atas {
+    min-height: 125px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.atas img {
+    width: 100px;
+    mix-blend-mode: multiply;
+}
+
+.atas h3 {
+    font-size: 1.8rem;
+}
+
+.bintang {
+    color: #ffbd2e;
+    font-size: 2.8rem;
+    line-height: 1;
+}
+
+.kartu p {
+    padding: 14px 6px;
+}
+
+/* Cara belajar */
+.cara {
+    background: #fff;
+    border-radius: 22px;
+    margin-top: 32px;
+    padding: 10px 24px 40px;
+}
+
+ol {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    list-style: none;
+    counter-reset: n;
+    color: #5D3180;
+}
+
+li {
+    counter-increment: n;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+li::before {
+    content: counter(n);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #e7f8fe;
+    display: grid;
+    place-items: center;
+}
+
+li:nth-child(2)::before {
+    background: #fff5BE;
+}
+
+li:nth-child(3)::before {
+    background: #e0fcf2;
+}
+
+/* Footer */
+footer {
+    background: #fff;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 28px;
+    padding: 36px 7% 20px;
+}
+
+footer a {
+    display: block;
+    margin-top: 10px;
+}
+
+footer small {
+    grid-column: 1/-1;
+    border-top: 1px solid #ddd;
+    padding-top: 14px;
+}
+
+
+/* Maskot besar sesuai desain (gambar sudah dimiringkan, tinggal ditaruh sebagai background) */
+.panggung {
+    position: relative;
+    overflow: hidden;
+    container-type: inline-size;
+    background-repeat: no-repeat;
+    background-position: top left;
+    background-size: 100% auto;
+}
+
+.beranda {
+    background-image: url('../images/maskot-beranda.png');
+}
+
+.akun {
+    background-image: url('../images/maskot-akun-v2.png');
+}
+
+.maskot-hp {
+    display: none;
+}
+
+.hero {
+    position: relative;
+}
+
+.blok {
+    position: relative;
+}
+
+.beranda .hero {
+    min-height: 54cqw;
+    padding-top: 6cqw;
+}
+
+.beranda .isi {
+    margin-left: 50.2%;
+    width: 43.4%;
+}
+
+.akun .hero {
+    min-height: 50cqw;
+    padding-bottom: 2cqw;
+    padding-top: 3cqw;
+}
+
+.akun .isi {
+    margin-left: 47.9%;
+    width: 45.4%;
+    gap: 1.1cqw;
+}
+
+.akun h1 {
+    font-size: 7.4cqw;
+    line-height: 1.15;
+}
+
+.akun .sub {
+    font-size: 2.4cqw;
+}
+
+.akun input {
+    height: 6.2cqw;
+    padding: 0 2cqw;
+    font-size: 2.3cqw;
+    border-radius: 2cqw;
+}
+
+.akun .tombol {
+    padding: 1.4cqw;
+    font-size: 3.2cqw;
+    width: 100%;
+}
+
+.beranda h1 {
+    font-size: 10.5cqw;
+    line-height: 1.15;
+}
+
+.beranda .sub {
+    font-size: 3.2cqw;
+}
+
+.beranda .tombol {
+    padding: 1.7cqw;
+    font-size: 3.3cqw;
+    line-height: 1.2;
+}
+
+/* Tampilan HP */
+@media (max-width: 760px) {
+    .hero,
+    footer {
+        grid-template-columns: 1fr;
+    }
+
+    .tiga {
+        grid-template-columns: 1fr;
+    }
+
+    .empat {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .panggung {
+        background-image: none;
+    }
+
+    .maskot-hp {
+        display: block;
+        width: 70%;
+        margin: 16px auto 0;
+    }
+
+    .panggung .hero {
+        min-height: 0;
+        padding: 16px;
+    }
+
+    .panggung .isi {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .akun h1 {
+        font-size: 3rem;
+    }
+
+    .akun .sub {
+        font-size: 1.3rem;
+    }
+
+    .akun input {
+        height: 56px;
+        padding: 0 20px;
+        font-size: 1rem;
+        border-radius: 20px;
+    }
+
+    .akun .tombol {
+        padding: 14px;
+        font-size: 1.4rem;
+    }
+
+    .beranda h1 {
+        font-size: 4rem;
+    }
+
+    .beranda .sub {
+        font-size: 1.4rem;
+    }
+
+    .beranda .tombol {
+        padding: 16px;
+        font-size: 1.5rem;
+    }
+}
