@@ -13,7 +13,7 @@
         <nav>
             <a href="{{ auth()->check() ? route('dashboard') : route('beranda') }}">Beranda</a>
             <a href="{{ route('beranda') }}#materi">Materi Belajar</a>
-            @auth<a href="#">Progresku</a>@endauth
+            @auth<a href="{{ route('progresku') }}">Progresku</a>@endauth
             <a href="#bantuan">Bantuan</a>
         </nav>
         <div class="aksi">

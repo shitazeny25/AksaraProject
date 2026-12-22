@@ -29,3 +29,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/{level}/{mapel}/kuis/{no}', [BelajarController::class, 'kuis'])->whereNumber('no')->name('kuis');
     });
 });
+
+Route::middleware('auth')->group(function () {
+    Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::view('/progresku', 'progresku')->name('progresku');
+    Route::post('/keluar', [AuthController::class, 'keluar'])->name('logout');
+});

@@ -40,13 +40,35 @@ class BelajarController extends Controller
         abort_unless(isset($data['materi'][$no - 1]), 404);
 
         $daftarVideo = [
-            // Format: 'mapel-level-no' => 'ID_YOUTUBE'
-            'matematika-pemula-1'       => 'ISI_ID_YOUTUBE_DI_SINI',
+            // pemula
+            'matematika-pemula-1'       => '-mGRCju4s5M',
             'matematika-pemula-2'       => '',
             'bahasa-indonesia-pemula-1' => '',
-            'ipas-pemula-1'             => 'hUb2_HFrY8s',
-            'bahasa-inggris-pemula-1'   => 'HiIOo_KqgQo',
-            // ... lanjutkan sampai 24 video
+            'bahasa-indonesia-pemula-2' => '',
+            'ipas-pemula-1'             => '1caljTUPBjM',
+            'ipas-pemula-2'             => '',
+            'bahasa-inggris-pemula-1'   => 'xX8kIKHaOLw',
+            'bahasa-inggris-pemula-2'   => '',
+
+            // menengah
+            'matematika-menengah-1'       => '',
+            'matematika-menengah-2'       => '',
+            'bahasa-indonesia-menengah-1' => '',
+            'bahasa-indonesia-menengah-2' => '',
+            'ipas-menengah-1'             => '',
+            'ipas-menengah-2'             => '',
+            'bahasa-inggris-menengah-1'   => '',
+            'bahasa-inggris-menengah-2'   => '',
+
+            // lanjutan
+            'matematika-lanjutan-1'       => 'hSaLOL9c5qU',
+            'matematika-lanjutan-2'       => '',
+            'bahasa-indonesia-lanjutan-1' => '',
+            'bahasa-indonesia-lanjutan-2' => '',
+            'ipas-lanjutan-1'             => '',
+            'ipas-lanjutan-2'             => '',
+            'bahasa-inggris-lanjutan-1'   => 'VRZHxKUfb0M',
+            'bahasa-inggris-lanjutan-2'   => '',
         ];
 
         $key = "{$mapel}-{$level}-{$no}";
