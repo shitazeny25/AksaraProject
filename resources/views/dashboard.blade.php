@@ -1,8 +1,41 @@
 @extends('layouts.app')
+@section('title', 'Beranda - Aksara')
+@section('body', 'siswa')
 
 @section('content')
-<section class="blok">
-    <h2>Halo, {{ auth()->user()->name }}!</h2>
-    <p style="text-align:center">Kamu berhasil masuk. Username kamu: {{ auth()->user()->username }}</p>
-</section>
+@php $nama = explode(' ', trim(auth()->user()->name))[0]; @endphp
+<div class="wadah">
+    <section class="sapa">
+        <div>
+            <h1>Halo, {{ $nama }}!</h1>
+            <p>Mau lanjut belajar atau mencoba topik baru?</p>
+            <a href="{{ route('beranda') }}#materi" class="tombol kecil">Pilih Materi</a>
+        </div>
+        <span class="bintang b1">★</span><span class="bintang b2">★</span>
+        <img src="{{ asset('images/maskot.png') }}" alt="Maskot Aksara">
+    </section>
+
+    <h2>Lanjutkan Belajar</h2>
+    {{-- Data contoh. Nanti ganti dengan data progres belajar dari database --}}
+    <div class="lanjut">
+        <article class="belajar">
+            <small>Video <i>•</i> Matematika</small>
+            <h3>Penjumlahan dan Pengurangan</h3>
+            <div class="bar"><div style="width:33%;background:#54D1EF"></div></div>
+            <div class="baris"><span>00:06 dari 00:18</span><a href="#" class="tombol kecil">Lanjut Video</a></div>
+        </article>
+        <article class="belajar">
+            <small>Kuis <i>•</i> Matematika</small>
+            <h3>Penjumlahan dan Pengurangan</h3>
+            <div class="bar"><div style="width:50%;background:#B49DED"></div></div>
+            <div class="baris"><span>1 dari 2 soal selesai</span><a href="#" class="tombol kecil ungu-tua">Lanjut Kuis</a></div>
+        </article>
+    </div>
+
+    <section class="mulai">
+        <span class="bintang b3">★</span>
+        <a href="{{ route('beranda') }}#materi" class="tombol besar">▶ &nbsp;Mulai Pembelajaran Baru</a>
+        <span class="bintang b4">★</span>
+    </section>
+</div>
 @endsection
