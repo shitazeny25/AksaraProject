@@ -1,0 +1,257 @@
+.belajar {
+  font-family: Quicksand, sans-serif;
+  font-weight: 700;
+  color: #47805a;
+}
+
+.belajar * {
+  box-sizing: border-box;
+}
+
+.belajar h1,
+.belajar h2,
+.belajar p {
+  margin-top: 0;
+}
+
+.belajar a {
+  text-decoration: none;
+}
+
+.belajar .b-isi {
+  width: min(92%, 860px);
+  margin: 0 auto;
+  padding: 32px 0 60px;
+}
+
+.belajar h1 {
+  width: fit-content;
+  margin: auto;
+  text-align: center;
+  font-size: clamp(32px, 6vw, 48px);
+  background: linear-gradient(90deg, #52cde8, #47805a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.belajar .sub {
+  margin-bottom: 36px;
+  text-align: center;
+  font-size: 20px;
+}
+
+.belajar h2 {
+  margin-bottom: 20px;
+  font-size: clamp(28px, 5vw, 42px);
+  color: #5e3080;
+}
+
+.belajar.tema-level {
+  background: linear-gradient(#ceedf8, #ffc3d9);
+}
+
+.belajar.tema-mapel {
+  background: linear-gradient(#d9f7ad, #ffbcd4);
+}
+
+.belajar .kartu {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32px;
+  overflow: hidden;
+  border-radius: 28px;
+  box-shadow: 0 8px 20px #0001;
+}
+
+.belajar .b-tombol {
+  display: inline-block;
+  padding: 13px 34px;
+  border-radius: 50px;
+  background: #ff5b96;
+  color: #fff;
+  box-shadow: 0 5px 0 #ff3d80;
+}
+
+.belajar .b-tombol:hover {
+  filter: brightness(1.06);
+}
+
+.belajar .b-tombol:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #ff3d80;
+}
+
+.belajar .b-tombol:focus-visible {
+  outline: 3px solid #5e3080;
+  outline-offset: 4px;
+}
+
+.belajar .level {
+  justify-content: space-between;
+  min-height: 210px;
+  padding-left: 44px;
+  background: radial-gradient(
+    circle at 88% 100%,
+    var(--c) 0 130px,
+    color-mix(in srgb, var(--c) 55%, #fff) 131px 165px,
+    color-mix(in srgb, var(--c) 25%, #fff) 166px 200px,
+    #fff 201px
+  );
+}
+
+.belajar .level div {
+  padding: 24px 0;
+}
+
+.belajar .level img {
+  align-self: flex-end;
+  width: 36%;
+  max-width: 250px;
+  margin-right: 24px;
+}
+
+.belajar .pemula {
+  --c: #3de9b2;
+}
+
+.belajar .menengah {
+  --c: #7ad9f0;
+}
+
+.belajar .menengah span {
+  color: #2b1c94;
+}
+
+.belajar .lanjutan {
+  --c: #c3b2f0;
+  color: #5e3080;
+}
+
+.belajar .mapel {
+  justify-content: space-around;
+  gap: 24px;
+  padding: 28px;
+  text-align: center;
+}
+
+.belajar .mapel img {
+  width: 35%;
+  max-width: 180px;
+  height: 150px;
+  object-fit: contain;
+}
+
+.belajar .matematika {
+  background: #bdf1f8;
+}
+
+.belajar .bahasa-indonesia {
+  background: #f0e0fd;
+}
+
+.belajar .ipas {
+  background: #c9f8da;
+}
+
+.belajar .bahasa-inggris {
+  background: #a8f4e0;
+}
+
+.belajar .bahasa-indonesia,
+.belajar .bahasa-inggris {
+  flex-direction: row-reverse;
+}
+
+@media (max-width: 600px) {
+  .belajar .mapel {
+    flex-direction: column;
+  }
+
+  .belajar .level {
+    padding-left: 24px;
+  }
+
+  .belajar .level img {
+    width: 32%;
+    margin-right: 8px;
+  }
+
+  .belajar .b-tombol {
+    padding: 12px 20px;
+  }
+}
+
+
+.pilih-belajar { font-family: Quicksand, sans-serif; font-weight: 700; color: #47805a; }
+.pilih-belajar * { box-sizing: border-box; }
+.pilih-belajar h1, .pilih-belajar h2, .pilih-belajar p { margin-top: 0; }
+.pilih-belajar.tema-level { background: linear-gradient(#ceedf8, #ffc3d9); }
+.pilih-belajar.tema-mapel { background: linear-gradient(#d9f7ad, #ffbcd4); }
+.pilih-belajar a { text-decoration: none; }
+.pilih-belajar .b-isi { width: min(92%, 860px); margin: 0 auto; padding: 32px 0 60px; }
+.pilih-belajar h1 { text-align: center; font-size: clamp(32px, 6vw, 48px); background: linear-gradient(90deg, #52cde8, #47805a); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; margin: auto; }
+.pilih-belajar .sub { text-align: center; font-size: 20px; margin-bottom: 36px; }
+.pilih-belajar h2 { color: #5e3080; font-size: clamp(28px, 5vw, 42px); margin-bottom: 20px; }
+
+.pilih-belajar .pl-kartu { display: flex; align-items: center; border-radius: 28px; margin-bottom: 32px; overflow: hidden; box-shadow: 0 8px 20px #0001; }
+.pilih-belajar .b-tombol { display: inline-block; padding: 13px 34px; border-radius: 50px; background: #ff5b96; color: #fff; box-shadow: 0 5px 0 #ff3d80; }
+.pilih-belajar .b-tombol:hover { filter: brightness(1.06); }
+.pilih-belajar .b-tombol:active { transform: translateY(4px); box-shadow: 0 1px 0 #ff3d80; }
+.pilih-belajar .b-tombol:focus-visible { outline: 3px solid #5e3080; outline-offset: 4px; }
+
+.pilih-belajar .pl-level { justify-content: space-between; min-height: 210px; padding-left: 44px; background: radial-gradient(circle at 88% 100%, var(--c) 0 130px, color-mix(in srgb, var(--c) 55%, #fff) 131px 165px, color-mix(in srgb, var(--c) 25%, #fff) 166px 200px, #fff 201px); }
+.pilih-belajar .pl-level div { padding: 24px 0; }
+.pilih-belajar .pl-level img { align-self: flex-end; width: 36%; max-width: 250px; margin-right: 24px; }
+.pilih-belajar .pemula { --c: #3de9b2; }
+.pilih-belajar .menengah { --c: #7ad9f0; }
+.pilih-belajar .lanjutan { --c: #c3b2f0; color: #5e3080; }
+.pilih-belajar .menengah span { color: #2b1c94; }
+
+.pilih-belajar .pl-mapel { justify-content: space-around; gap: 24px; padding: 28px; text-align: center; }
+.pilih-belajar .pl-mapel img { width: 35%; max-width: 180px; height: 150px; object-fit: contain; }
+.pilih-belajar .matematika { background: #bdf1f8; }
+.pilih-belajar .bahasa-indonesia { background: #f0e0fd; }
+.pilih-belajar .ipas { background: #c9f8da; }
+.pilih-belajar .bahasa-inggris { background: #a8f4e0; }
+.pilih-belajar .bahasa-indonesia, .pilih-belajar .bahasa-inggris { flex-direction: row-reverse; }
+
+@media (max-width: 600px) {
+    .pilih-belajar .pl-mapel { flex-direction: column; }
+    .pilih-belajar .pl-level { padding-left: 24px; }
+    .pilih-belajar .pl-level img { width: 32%; margin-right: 8px; }
+    .pilih-belajar .b-tombol { padding: 12px 20px; }
+}
+
+/* Samakan dengan desain */
+.pilih-belajar.tema-level, .pilih-belajar.tema-mapel { border-radius: 0; margin: 0; }
+.pilih-belajar .b-isi { width: min(92%, 1060px); container-type: inline-size; }
+.pilih-belajar h1 { font-size: clamp(36px, 5vw, 70px); line-height: 1.2; margin: 0 auto; }
+.pilih-belajar .sub { color: #47805a; font-size: clamp(18px, 2.2vw, 30px); margin: 0 0 48px; }
+
+.pilih-belajar .pl-level {
+    position: relative; display: block; text-align: left; padding: 0; min-height: 0;
+    aspect-ratio: 1455 / 430;
+    background: radial-gradient(circle at calc(100% - 13.8cqw) 100%, var(--c) 0 19.2cqw, color-mix(in srgb, var(--c) 55%, #fff) 19.3cqw 23.8cqw, color-mix(in srgb, var(--c) 25%, #fff) 23.9cqw 29cqw, #fff 29.1cqw);
+}
+.pilih-belajar .pl-level div { position: relative; z-index: 1; padding: 3.3cqw 0 0 6cqw; }
+.pilih-belajar .pl-level span { display: block; font-size: 2.75cqw; }
+.pilih-belajar .pl-level h2 { font-size: 5.8cqw; line-height: 1.2; margin: 0 0 2.6cqw; }
+.pilih-belajar .pl-level .b-tombol { width: 31.5cqw; padding: 1.5cqw 0; font-size: 2.9cqw; text-align: center; }
+.pilih-belajar .pl-level img { position: absolute; width: 43cqw; max-width: none; height: auto; right: -0.8cqw; top: -9.6cqw; margin: 0; }
+.pilih-belajar .pemula img { transform: rotate(-6deg); }
+.pilih-belajar .lanjutan img { transform: rotate(8deg); }
+
+@media (max-width: 600px) {
+    .pilih-belajar .pl-level { aspect-ratio: 1455 / 560; }
+    .pilih-belajar .pl-level span { font-size: 14px; }
+    .pilih-belajar .pl-level h2 { font-size: 26px; }
+    .pilih-belajar .pl-level .b-tombol { width: auto; padding: 8px 16px; font-size: 13px; }
+}
+
+/* Gambar potongan dari desain: sudah termasuk lingkaran */
+.pilih-belajar .pl-level { background: #fff; border-radius: 3.8cqw; }
+.pilih-belajar .pl-level img { top: 0; right: 0; width: 43cqw; height: 100%; object-fit: cover; object-position: bottom right; border-radius: 0; transform: none; }
+
+/* Judul kartu level tetap rata kiri */
+.pilih-belajar .pl-level h2 { text-align: left; width: auto; margin-left: 0; margin-right: 0; }

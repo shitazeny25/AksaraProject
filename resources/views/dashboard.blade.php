@@ -34,7 +34,7 @@
 
     <section class="mulai">
         <span class="bintang b3">★</span>
-        <a href="{{ route('beranda') }}#materi" class="tombol besar">▶ &nbsp;Mulai Pembelajaran Baru</a>
+        <a href="{{ route('belajar.level') }}" class="tombol besar">▶ &nbsp;Mulai Pembelajaran Baru</a>
         <span class="bintang b4">★</span>
     </section>
 </div>

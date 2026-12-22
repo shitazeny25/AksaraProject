@@ -20,7 +20,6 @@ class AuthController extends Controller
 
         $data['password'] = Hash::make($data['password']);
 
-        // Username dibuat otomatis dari bagian depan email
         $dasar = Str::slug(Str::before($data['email'], '@'), '_') ?: 'user';
         $dasar = substr($dasar, 0, 24);
         $username = $dasar;
