@@ -8,7 +8,7 @@
         <h1>Halo!</h1>
         <p class="sub">Siap belajar bersama Aksara?</p>
         @guest
-            <a href="{{ route('register') }}" class="tombol">Siap! Ayo Mulai</a>
+            <a href="{{ route('belajar.level') }}" class="tombol">Siap! Ayo Mulai</a>
             <p>Sudah punya akun? <a href="{{ route('login') }}" class="link">Masuk di sini</a></p>
         @else
             <a href="{{ route('dashboard') }}" class="tombol">Lanjut Belajar</a>

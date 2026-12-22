@@ -637,7 +637,8 @@ body.siswa header {
     height: 88%;
 }
 
-.bintang {
+.sapa .bintang,
+.mulai .bintang {
     position: absolute;
     color: #ffbd2e;
     text-shadow: 0 3px 4px #c9852244;
@@ -786,3 +787,89 @@ body.siswa header {
         align-items: flex-start;
     }
 }
+
+.b-terkunci {
+    background: #917da6 !important;
+    border-bottom-color: #77638c !important;
+    color: #fff !important;
+    border: 0;
+    cursor: pointer;
+}
+.overlay-gembok {
+    position: fixed;
+    inset: 0;
+    background: rgba(93, 49, 128, 0.55);
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    z-index: 99;
+}
+.overlay-gembok[hidden] { display: none; }
+.kartu-gembok {
+    position: relative;
+    width: min(400px, 100%);
+    background: #fff;
+    border-radius: 28px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 24px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+}
+.tutup-modal {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: #fff;
+    color: #5D3180;
+    font-size: 1.3rem;
+    border: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+.header-gembok {
+    position: relative;
+    background: linear-gradient(135deg, #f4fba6, #e8e0f6);
+    padding: 24px 0 16px;
+}
+.maskot-modal { width: 100px; }
+.ikon-gembok {
+    position: absolute;
+    bottom: 14px; left: 56%;
+    background: #fff;
+    border-radius: 50%;
+    padding: 6px 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.bintang-kiri { position: absolute; top: 24px; left: 22%; color: #ffbd2e; font-size: 1.6rem; }
+.bintang-kanan { position: absolute; top: 52px; right: 20%; color: #ffbd2e; font-size: 1.2rem; }
+.kartu-gembok h3 { color: #5D3180; font-size: 1.5rem; margin: 18px 20px 8px; }
+.kartu-gembok p { color: #467E59; font-size: 0.95rem; margin: 0 24px 20px; font-weight: 500; }
+.btn-daftar {
+    display: block;
+    margin: 0 28px 12px;
+    padding: 12px;
+    border-radius: 30px;
+    background: #ff5c96;
+    border-bottom: 4px solid #FD3881;
+    color: #fff;
+    text-decoration: none;
+}
+.btn-masuk {
+    display: block;
+    margin: 0 28px 12px;
+    padding: 10px;
+    border-radius: 30px;
+    background: #fff;
+    border: 2px solid #c9b5e6;
+    color: #5D3180;
+    text-decoration: none;
+}
+.btn-nanti {
+    background: none;
+    border: 0;
+    color: #5D3180;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
