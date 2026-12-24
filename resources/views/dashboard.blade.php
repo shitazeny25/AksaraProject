@@ -6,14 +6,12 @@
 <div id="loading-aksara" class="overlay-loading">
     <div class="konten-loading">
         <div class="jejak-wrap">
-            <!-- Garis putus-putus yang "muncul tergambar" dari kanan ke kiri -->
             <div class="jejak-mask">
                 <svg class="jejak-svg" viewBox="0 0 360 120" fill="none">
                     <path d="M 320 65 C 260 15, 220 110, 175 65 C 145 35, 195 15, 165 60 C 130 110, 85 10, 35 65"
                           stroke="#ffbd2e" stroke-width="4" stroke-dasharray="8 10" stroke-linecap="round"/>
                 </svg>
             </div>
-            <!-- Kunang-kunang terbang dari kanan ke kiri -->
             <div class="kunang-jalan">
                 <div class="cahaya-kunang"></div>
                 <img src="{{ asset('images/maskot.png') }}" alt="Memuat" class="kunang-loading">

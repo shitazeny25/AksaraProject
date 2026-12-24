@@ -1221,7 +1221,6 @@ body.siswa header {
     }
 }
 
-footer { display: none; }
 .pilih-belajar.tema-level { min-height: calc(100vh - 92px); }
 #player-yt { width: 100%; aspect-ratio: 16 / 9; display: block; border: 0; }
 .pilih-belajar .kontrol { padding: 24px 40px; gap: 28px; }
@@ -1234,7 +1233,6 @@ footer { display: none; }
 .pilih-belajar .meta .garis { margin: 0 24px; }
 
 
-footer { display: none; }
 .kuis { --u: max(6px, min(1vw, calc((100vh - 92px) / 48.2))); position: relative; overflow: hidden; height: calc(100vh - 92px); min-height: 480px; padding: calc(var(--u) * 3) 7vw 0; text-align: center; font-family: Quicksand, sans-serif; font-weight: 700; color: #47805a;
     background: radial-gradient(ellipse 30% 49% at 85% 100%, #d9f795 99%, transparent 100%), radial-gradient(ellipse 30% 52% at 58% 100%, #d9f795 99%, transparent 100%), radial-gradient(ellipse 52% 59% at 8% 100%, #96e8ce 99%, transparent 100%), #c7f2ff; }
 .kuis * { box-sizing: border-box; }
