@@ -4,7 +4,19 @@
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/kuis.css') }}">
-@php $zoom = ['kecil' => .9, 'sedang' => 1, 'besar' => 1.15][auth()->user()->ukuran_teks ?? 'sedang'] ?? 1; @endphp
+@php
+    $zoom = ['kecil' => .9, 'sedang' => 1, 'besar' => 1.15][auth()->user()->ukuran_teks ?? 'sedang'] ?? 1;
+
+    // level & mapel dibaca dari variabel view, atau dari URL kalau variabelnya tidak ada
+    $lv = $level ?? request()->route('level');
+    $mp = $mapel ?? request()->route('mapel');
+    $no = request()->route('no');
+
+    $progresKuis = \App\Models\ProgresBelajar::where([
+        'user_id' => auth()->id(), 'mapel' => $mp, 'level' => $lv, 'no' => $no,
+    ])->first();
+    $jawabanLama = $progresKuis?->kuis_jawaban ?? [];
+@endphp
 <div class="kuis" id="layar" style="--zoom: {{ $zoom }}">
     <div class="q-atas">
         <span>{{ $namaMapel }} &nbsp;•&nbsp; Level {{ $info['nomor'] }}</span>
@@ -39,8 +51,23 @@
 <script>
     const soal = @json($soal);
     const el = id => document.getElementById(id);
-    const jawaban = [];
-    let i = 0, benar = 0;
+    const lama = @json($jawabanLama);
+    const jawaban = (lama.length && lama.length < soal.length) ? lama.slice() : [];
+    let i = jawaban.length;
+    let benar = jawaban.filter((n, k) => n === soal[k][2]).length;
+
+    function simpan() {
+        const f = new FormData();
+        f.append('_token', '{{ csrf_token() }}');
+        f.append('mapel', @json($mp));
+        f.append('level', @json($lv));
+        f.append('no', @json($no));
+        f.append('nama_mapel', @json($namaMapel));
+        f.append('judul', @json($materi[$no - 1] ?? ''));
+        f.append('total', soal.length);
+        jawaban.forEach(n => f.append('jawaban[]', n));
+        navigator.sendBeacon('{{ route('belajar.progres-kuis') }}', f);
+    }
     const suara = @json((bool) auth()->user()->efek_suara);
     function bunyi(betul) {
         if (!suara) return;
@@ -72,6 +99,7 @@
 
     function jawab(n, kunci) {
         jawaban.push(n);
+        simpan();
         bunyi(n === kunci);
         const tombol = [...el('pilihan').children];
         tombol.forEach(b => b.disabled = true);

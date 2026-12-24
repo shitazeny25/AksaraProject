@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BelajarController;
 use App\Http\Controllers\PengaturanController;
+use App\Http\Controllers\ProgresController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'beranda')->name('beranda');
@@ -44,3 +45,9 @@ Route::middleware('auth')->prefix('pengaturan')->group(function () {
     Route::post('/sandi', [PengaturanController::class, 'sandi'])->name('pengaturan.sandi');
     Route::post('/belajar', [PengaturanController::class, 'belajar'])->name('pengaturan.belajar');
 });
+
+Route::post('/belajar/progres-video', [ProgresController::class, 'simpanVideo'])
+    ->middleware('auth')->name('belajar.progres');
+
+Route::post('/belajar/progres-kuis', [ProgresController::class, 'simpanKuis'])
+->middleware('auth')->name('belajar.progres-kuis');

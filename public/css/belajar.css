@@ -280,3 +280,8 @@
 .pilih-belajar .kosong { aspect-ratio: 16 / 9; display: grid; place-content: center; margin: 0; padding: 20px; text-align: center; background: #c9f1ff; color: #5e3080; }
 .pilih-belajar h2.judul-video { text-align: left; margin: 24px 0 8px; font-size: clamp(24px, 3vw, 40px); }
 .pilih-belajar .meta a { text-decoration: underline; }
+
+.layar-video { position: relative; }
+.klik-layar  { position: absolute; inset: 0; z-index: 2; border: 0; background: transparent; cursor: pointer; }
+
+.kontrol { position: relative; z-index: 3; }

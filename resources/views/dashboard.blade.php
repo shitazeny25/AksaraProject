@@ -23,34 +23,60 @@
     </div>
 </div>
 
-@php $nama = explode(' ', trim(auth()->user()->name))[0]; @endphp
+@php
+    $nama = explode(' ', trim(auth()->user()->name))[0];
+
+    // video yang belum selesai ditonton (paling baru)
+    $lanjutVideo = \App\Models\ProgresBelajar::where('user_id', auth()->id())
+        ->where('video_selesai', false)->where('video_detik', '>', 0)
+        ->latest('updated_at')->first();
+
+    // kuis yang belum selesai dikerjakan (paling baru)
+    $lanjutKuis = \App\Models\ProgresBelajar::where('user_id', auth()->id())
+        ->where('kuis_total', '>', 0)->whereColumn('kuis_selesai', '<', 'kuis_total')
+        ->latest('updated_at')->first();
+@endphp
 <div class="wadah">
     <section class="sapa">
         <div>
             <h1>Halo, {{ $nama }}!</h1>
             <p>Mau lanjut belajar atau mencoba topik baru?</p>
-            <a href="{{ route('beranda') }}#materi" class="tombol kecil">Pilih Materi</a>
+            <a href="{{ route('belajar.level') }}" class="tombol kecil">Pilih Materi</a>
         </div>
         <span class="bintang b1">★</span><span class="bintang b2">★</span>
         <img src="{{ asset('images/maskot.png') }}" alt="Maskot Aksara">
     </section>
 
     <h2>Lanjutkan Belajar</h2>
-    {{-- Data contoh. Nanti ganti dengan data progres belajar dari database --}}
+    @if ($lanjutVideo || $lanjutKuis)
     <div class="lanjut">
+        @if ($lanjutVideo)
         <article class="belajar">
-            <small>Video <i>•</i> Matematika</small>
-            <h3>Penjumlahan dan Pengurangan</h3>
-            <div class="bar"><div style="width:33%;background:#54D1EF"></div></div>
-            <div class="baris"><span>00:06 dari 00:18</span><a href="#" class="tombol kecil">Lanjut Video</a></div>
+            <small>Video <i>•</i> {{ $lanjutVideo->nama_mapel }}</small>
+            <h3>{{ $lanjutVideo->judul }}</h3>
+            <div class="bar"><div style="width:{{ $lanjutVideo->persenVideo() }}%;background:#54D1EF"></div></div>
+            <div class="baris">
+                <span>{{ gmdate('i:s', $lanjutVideo->video_detik) }} dari {{ gmdate('i:s', $lanjutVideo->video_durasi) }}</span>
+                <a href="{{ $lanjutVideo->url_video ?: route('belajar.level') }}" class="tombol kecil">Lanjut Video</a>
+            </div>
         </article>
+        @endif
+
+        @if ($lanjutKuis)
         <article class="belajar">
-            <small>Kuis <i>•</i> Matematika</small>
-            <h3>Penjumlahan dan Pengurangan</h3>
-            <div class="bar"><div style="width:50%;background:#B49DED"></div></div>
-            <div class="baris"><span>1 dari 2 soal selesai</span><a href="#" class="tombol kecil ungu-tua">Lanjut Kuis</a></div>
+            <small>Kuis <i>•</i> {{ $lanjutKuis->nama_mapel }}</small>
+            <h3>{{ $lanjutKuis->judul }}</h3>
+            <div class="bar"><div style="width:{{ $lanjutKuis->persenKuis() }}%;background:#B49DED"></div></div>
+            <div class="baris">
+                <span>{{ $lanjutKuis->kuis_selesai }} dari {{ $lanjutKuis->kuis_total }} soal selesai</span>
+                <a href="{{ route('belajar.kuis', [$lanjutKuis->level, $lanjutKuis->mapel, $lanjutKuis->no]) }}" class="tombol kecil ungu-tua">Lanjut Kuis</a>
+            </div>
         </article>
+        @endif
     </div>
+    @else
+    <p>Belum ada pembelajaran yang berjalan. Yuk mulai belajar! 🌟</p>
+    @endif
 
     <section class="mulai">
         <span class="bintang b3">★</span>
