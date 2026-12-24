@@ -1,0 +1,23 @@
+.kuis { position: relative; }
+
+.kuis .q-b {
+  position: absolute;
+  z-index: 0;
+  line-height: 1;
+  color: #FFC53D;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .08));
+}
+.kuis .q-b1 { left: 7%;   top: 48%; font-size: 3rem;   transform: rotate(-12deg); }
+.kuis .q-b2 { left: 15%;  top: 63%; font-size: 1.6rem; transform: rotate(10deg); }
+.kuis .q-b3 { right: 10%; top: 40%; font-size: 2rem;   transform: rotate(14deg); }
+
+.kuis .q-atas,
+.kuis h1,
+.kuis #pesan,
+.kuis #pilihan { position: relative; z-index: 1; }
+
+@media (max-width: 768px) {
+  .kuis .q-b { display: none; }
+}

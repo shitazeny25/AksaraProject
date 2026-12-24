@@ -35,6 +35,7 @@
             <div class="h-lingkar"><strong id="nilai"></strong><span>dari 100</span></div>
             <div>
                 <h1 id="sapa"></h1>
+                <p id="review"></p>
                 <p>Jawaban benar <b id="jb"></b> &emsp; Jawaban salah <b id="js"></b></p>
                 <small>{{ $namaMapel }} • {{ $materi[request()->route('no') - 1] }}</small>
             </div>
@@ -105,7 +106,10 @@
         tombol.forEach(b => b.disabled = true);
         tombol[kunci].className = 'benar';
         if (n === kunci) benar++; else tombol[n].className = 'salah';
-        el('pesan').textContent = n === kunci ? 'Hebat, jawabanmu benar!' : 'Belum tepat. Yang hijau jawabannya.';
+        const [, , , jelas, pujian, salahMsg] = soal[i];
+        el('pesan').textContent = n === kunci
+            ? `${pujian || 'Hebat, jawabanmu benar!'} ${jelas || ''}`.trim()
+            : `${salahMsg || 'Belum tepat.'} Yang hijau jawabannya. ${jelas || ''}`.trim();
         setTimeout(() => ++i < soal.length ? tampil() : selesai(), 1500);
     }
 
@@ -118,11 +122,16 @@
 
     function selesai() {
         const nilai = Math.round(benar / soal.length * 100);
+        const kategori = nilai >= 80 ? ['Luar biasa', 'Kamu menguasai materi dengan sangat baik. Terus pertahankan semangat belajarmu!']
+            : nilai >= 60 ? ['Bagus', 'Usahamu sudah bagus. Pelajari kembali bagian yang masih keliru agar semakin paham.']
+            : nilai >= 40 ? ['Terus berlatih', 'Kamu sudah berusaha. Ayo ulangi materi dan coba lagi. Kamu pasti bisa!']
+            : ['Ayo belajar lagi', 'Tidak apa-apa jika belum berhasil. Pelajari kembali materi bersama Ara, lalu coba lagi.'];
         el('nilai').textContent = nilai;
-        el('sapa').textContent = (nilai >= 70 ? 'Hebat, ' : 'Semangat, ') + @json(explode(' ', trim(auth()->user()->name))[0]) + '!';
+        el('sapa').textContent = kategori[0] + ', ' + @json(explode(' ', trim(auth()->user()->name))[0]) + '!';
+        el('review').textContent = kategori[1];
         el('jb').textContent = benar;
         el('js').textContent = soal.length - benar;
-        el('bahas').replaceChildren(...soal.map(([tanya, pilihan, kunci, jelas, pujian], n) => {
+        el('bahas').replaceChildren(...soal.map(([tanya, pilihan, kunci, jelas, pujian, salahMsg], n) => {
             const betul = jawaban[n] === kunci;
             const kartu = buat('article', '', '');
             const kepala = buat('div', 'h-kepala', '');
@@ -136,7 +145,7 @@
             kartu.append(
                 kepala,
                 buat('p', 'h-jelas', jelas || `Jawaban yang benar adalah ${pilihan[kunci]}.`),
-                buat('p', '', betul ? (pujian || 'Benar! Pertahankan, ya.') : 'Belum tepat. Yuk, coba lagi!')
+                buat('p', '', betul ? (pujian || 'Benar! Pertahankan, ya.') : (salahMsg || 'Belum tepat. Yuk, coba lagi!'))
             );
             return kartu;
         }));
