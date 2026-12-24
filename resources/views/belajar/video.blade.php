@@ -16,30 +16,17 @@
                 <button id="putar" type="button" @disabled(!$video)>Putar</button>
                 <input id="geser" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posisi video" @disabled(!$video)>
                 <span id="waktu">00:00 / 00:00</span>
-                <button id="cc" type="button" @disabled(!$video)>{{ $video ? 'CC aktif' : 'CC mati' }}</button>
+                <button id="cc" type="button" @disabled(!$video)>{{ $video && (auth()->user()->takarir ?? true) ? 'CC aktif' : 'CC mati' }}</button>
             </div>
         </div>
         <h2 class="judul-video">{{ $judul }}</h2>
         <p class="meta">{{ $namaMapel }} <span>•</span> Level {{ $info['nomor'] }} <span class="garis">/</span> Kuis dimulai otomatis setelah video selesai.</p>
     </div>
 </div>
-<style>
-    footer { display: none; }
-    .pilih-belajar.tema-level { min-height: calc(100vh - 92px); }
-    #player-yt { width: 100%; aspect-ratio: 16 / 9; display: block; border: 0; }
-    .pilih-belajar .kontrol { padding: 24px 40px; gap: 28px; }
-    .pilih-belajar .kontrol #cc { color: #47805a; }
-    .pilih-belajar .kontrol input { appearance: none; height: 16px; border-radius: 16px; margin: 0; padding: 0; border: 0;
-        background: linear-gradient(90deg, #54d1ef var(--p, 1%), #ebe4f5 var(--p, 1%)); }
-    .pilih-belajar .kontrol input::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #54d1ef; }
-    .pilih-belajar .kontrol input::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #54d1ef; }
-    .pilih-belajar .meta span { margin: 0 10px; }
-    .pilih-belajar .meta .garis { margin: 0 24px; }
-</style>
 @if ($video)
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
-    let player, ccAktif = true;
+    let player, ccAktif = @json((bool) (auth()->user()->takarir ?? true));
     const p = document.getElementById('putar'),
           g = document.getElementById('geser'),
           w = document.getElementById('waktu'),
@@ -56,19 +43,23 @@
 
     function onYouTubeIframeAPIReady() {
         player = new YT.Player('player-yt', {
-            videoId: '{{ $video }}',
+            videoId: @json($video),
             playerVars: {
                 controls: 0,
                 rel: 0,
-                cc_load_policy: 1,
-                hl: 'id'
+                playsinline: 1,
+                cc_load_policy: ccAktif ? 1 : 0,
+                hl: 'id',
+                origin: window.location.origin
             },
             events: {
                 onReady: () => {
                     update();
                     setInterval(update, 500);
                 },
+                onError: e => console.warn('YT Error:', e.data),
                 onStateChange: e => {
+                    if (e.data === YT.PlayerState.PLAYING && !ccAktif) player.unloadModule('captions');
                     if (e.data === YT.PlayerState.PLAYING) p.textContent = 'Jeda';
                     else if (e.data === YT.PlayerState.PAUSED) p.textContent = 'Putar';
                     else if (e.data === YT.PlayerState.ENDED) {

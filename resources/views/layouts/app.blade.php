@@ -21,18 +21,24 @@
                 @unless (request()->routeIs('login'))<a href="{{ route('login') }}" class="pil {{ request()->routeIs('register') ? 'pink' : 'ungu' }}">Masuk</a>@endunless
                 @unless (request()->routeIs('register'))<a href="{{ route('register') }}" class="pil pink">Daftar</a>@endunless
             @else
+            @php
+                $u = auth()->user();
+                $fotoNav = $u->foto
+                    ? asset($u->foto) . '?v=' . optional($u->updated_at)->timestamp
+                    : asset('images/avatar.png');
+            @endphp
                 <div class="profil">
                     <button type="button" class="avatar-btn" id="btnProfil" aria-label="Menu profil" aria-expanded="false">
-                        <img src="{{ asset('images/avatar.png') }}" alt="">
+                        <img src="{{ $fotoNav }}" alt="">
                     </button>
                     <div class="menu-profil" id="menuProfil" hidden>
                         <div class="menu-atas">
-                            <img src="{{ asset('images/avatar.png') }}" alt="">
+                            <img src="{{ $fotoNav }}" alt="">
                             <div><strong>{{ auth()->user()->name }}</strong><span>{{ '@'.auth()->user()->username }}</span></div>
                         </div>
-                        <a href="#"><img src="{{ asset('images/ikon-profil.png') }}" alt="">Profil</a>
-                        <a href="#"><img src="{{ asset('images/ikon-akun.png') }}" alt="">Akun</a>
-                        <a href="#"><img src="{{ asset('images/ikon-pengaturan.png') }}" alt="">Pengaturan</a>
+                        <a href="{{ route('pengaturan', 'profil') }}"><img src="{{ asset('images/ikon-profil.png') }}" alt="">Profil</a>
+                        <a href="{{ route('pengaturan', 'akun') }}"><img src="{{ asset('images/ikon-akun.png') }}" alt="">Akun</a>
+                        <a href="{{ route('pengaturan', 'belajar') }}"><img src="{{ asset('images/ikon-pengaturan.png') }}" alt="">Pengaturan</a>
                         <button type="button" class="keluar" id="btnKeluar"><img src="{{ asset('images/ikon-keluar.png') }}" alt="">Keluar</button>
                     </div>
                 </div>

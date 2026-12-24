@@ -43,7 +43,7 @@ class BelajarController extends Controller
             // pemula
             'matematika-pemula-1'       => '-mGRCju4s5M',
             'matematika-pemula-2'       => '',
-            'bahasa-indonesia-pemula-1' => '',
+            'bahasa-indonesia-pemula-1' => 'EZzKFzP9duc',
             'bahasa-indonesia-pemula-2' => '',
             'ipas-pemula-1'             => '1caljTUPBjM',
             'ipas-pemula-2'             => '',
@@ -51,21 +51,21 @@ class BelajarController extends Controller
             'bahasa-inggris-pemula-2'   => '',
 
             // menengah
-            'matematika-menengah-1'       => '',
+            'matematika-menengah-1'       => 'wtF4paobt9o',
             'matematika-menengah-2'       => '',
-            'bahasa-indonesia-menengah-1' => '',
+            'bahasa-indonesia-menengah-1' => '6dr6r-OEayk',
             'bahasa-indonesia-menengah-2' => '',
-            'ipas-menengah-1'             => '',
+            'ipas-menengah-1'             => 'LvHnei-uHGU',
             'ipas-menengah-2'             => '',
-            'bahasa-inggris-menengah-1'   => '',
+            'bahasa-inggris-menengah-1'   => '1fsWM58_hUY',
             'bahasa-inggris-menengah-2'   => '',
 
             // lanjutan
             'matematika-lanjutan-1'       => 'hSaLOL9c5qU',
             'matematika-lanjutan-2'       => '',
-            'bahasa-indonesia-lanjutan-1' => '',
+            'bahasa-indonesia-lanjutan-1' => 'Ox860KirxMI',
             'bahasa-indonesia-lanjutan-2' => '',
-            'ipas-lanjutan-1'             => '',
+            'ipas-lanjutan-1'             => 'XcjIeXPeTeQ',
             'ipas-lanjutan-2'             => '',
             'bahasa-inggris-lanjutan-1'   => 'VRZHxKUfb0M',
             'bahasa-inggris-lanjutan-2'   => '',

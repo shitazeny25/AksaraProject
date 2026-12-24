@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BelajarController;
+use App\Http\Controllers\PengaturanController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'beranda')->name('beranda');
@@ -34,4 +35,12 @@ Route::middleware('auth')->group(function () {
     Route::view('/dashboard', 'dashboard')->name('dashboard');
     Route::view('/progresku', 'progresku')->name('progresku');
     Route::post('/keluar', [AuthController::class, 'keluar'])->name('logout');
+});
+
+Route::middleware('auth')->prefix('pengaturan')->group(function () {
+    Route::get('/{tab}', [PengaturanController::class, 'tampil'])->whereIn('tab', ['profil', 'akun', 'belajar'])->name('pengaturan');
+    Route::post('/profil', [PengaturanController::class, 'profil'])->name('pengaturan.profil');
+    Route::post('/akun', [PengaturanController::class, 'akun'])->name('pengaturan.akun');
+    Route::post('/sandi', [PengaturanController::class, 'sandi'])->name('pengaturan.sandi');
+    Route::post('/belajar', [PengaturanController::class, 'belajar'])->name('pengaturan.belajar');
 });
